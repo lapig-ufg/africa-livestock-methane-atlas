@@ -612,5 +612,7 @@ if (mitigation) {
   $("mitigationMethod").hidden=false;
 }
 aboutDialog.showModal();
+aboutDialog.focus();
+aboutDialog.scrollTop = 0;
 
 init();
