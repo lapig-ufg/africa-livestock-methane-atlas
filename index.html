@@ -6,6 +6,27 @@
 <meta name="description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock in Africa, developed at LAPIG/UFG.">
 <meta name="theme-color" content="#102e2a">
 <title>Africa Livestock Methane Atlas</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Africa Livestock Methane Atlas">
+<meta property="og:title" content="Africa Livestock Methane Atlas">
+<meta property="og:description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock in Africa, developed at LAPIG/UFG.">
+<meta property="og:url" content="https://lapig-ufg.github.io/africa-livestock-methane-atlas/">
+<meta property="og:image" content="https://lapig-ufg.github.io/africa-livestock-methane-atlas/social-card.png">
+<meta property="og:image:secure_url" content="https://lapig-ufg.github.io/africa-livestock-methane-atlas/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Africa showing livestock methane emissions, with the title Africa Livestock Methane Atlas">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Africa Livestock Methane Atlas">
+<meta name="twitter:description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock in Africa, developed at LAPIG/UFG.">
+<meta name="twitter:image" content="https://lapig-ufg.github.io/africa-livestock-methane-atlas/social-card.png">
 <link rel="stylesheet" href="style.css?v=mac-v9">
 <script defer src="static-data.js"></script>
 <script defer src="mitigation.js?v=9"></script>
@@ -40,7 +61,7 @@
     </footer>
   </aside>
   <section class="map" id="map" aria-label="Interactive map of Africa">
-    <canvas id="canvas" tabindex="0" aria-label="Emissions map. Use arrow keys to pan and plus or minus to zoom. Click to inspect."></canvas>
+    <canvas id="canvas" tabindex="0" aria-label="Emissions map. Use arrow keys to pan, plus or minus to zoom, and Enter to inspect the center."></canvas>
     <div class="map-heading"><h2 id="mapTitle">Enteric CH₄ emissions · 2022</h2><p id="mapUnit">kg CH₄ km⁻² yr⁻¹</p><p id="mapStatus" role="status"></p></div>
     <div class="map-actions">
       <div id="mapModes" class="map-modes" aria-label="Map click action"><button id="inspect" aria-pressed="true">Inspect pixel</button><button id="select" aria-pressed="false">Select area</button></div>
@@ -50,7 +71,7 @@
     <div class="legend" id="emissionLegend">
       <h3>Emission density</h3><p>kg CH₄ km⁻² yr⁻¹ · log scale</p>
       <div class="gradient"></div><div class="ticks"><span>0</span><span>10</span><span>100</span><span>1k</span><span>10k</span><span>≥100k</span></div>
-      <div class="no-data"><i></i>No values for the selected categories</div>
+      <div class="no-data"><i></i>Transparent: no values for the selected categories</div>
       <p>Map colors sum available values per cell.</p>
     </div>
     <div class="legend" id="abatementLegend" hidden><h3>Methane avoided per year</h3><p>kt CH₄/year · GAINS MTFR 2030</p></div>

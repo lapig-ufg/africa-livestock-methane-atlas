@@ -72,12 +72,19 @@ canvas.dragging{cursor:grabbing}
 .ticks span:nth-child(5){left:80%}
 .ticks span:last-child{right:0;transform:none}
 .no-data{display:flex;align-items:center;gap:5px;margin-top:6px}
-.no-data i{width:9px;height:9px;border:1px solid #9baaa3;background:#f0f2e6}
+.no-data i{width:9px;height:9px;border:1px dashed #9baaa3;background:transparent}
 .attribution{position:absolute;right:0;bottom:0;background:#fbfcf8ec;padding:3px 7px;font-size:10px;color:var(--muted)}
 .attribution a{color:#19594a}
 @media(max-width:1020px){.controls{grid-template-columns:1fr 1fr 1fr}.controls fieldset{grid-column:1/-1}}
 @media(max-width:730px){main{display:flex;flex-direction:column-reverse}.map{min-height:520px}.panel{border-right:0}.controls{gap:10px}.map-modes button{font-size:10px;padding:5px}.map-heading h2{font-size:12px}}
 @media(max-width:400px){.map-actions{top:67px}.coverage{max-width:80px}}
+@media(max-width:600px){
+  .controls{grid-template-columns:1fr}
+  .controls fieldset,.controls #macPage{grid-column:1/-1}
+  #macPage{grid-template-columns:1fr}
+  .map-heading{right:14px}
+  .map-actions{top:120px}
+}
 
 .opacity-control{display:grid;gap:2px;width:151px;padding:7px 9px;font-size:11px;font-weight:700}
 .opacity-control span{display:flex;justify-content:space-between;gap:8px}
@@ -133,3 +140,5 @@ canvas.dragging{cursor:grabbing}
 .mac-ramp-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .mac-ramp-ticks span:first-child{transform:none}
 .mac-ramp-ticks span:last-child{transform:translateX(-100%)}
+
+@media(max-width:600px){#macPage{grid-template-columns:1fr}}

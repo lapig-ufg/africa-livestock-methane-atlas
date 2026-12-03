@@ -352,6 +352,7 @@ function drawDetails() {
       const share=current.total>0 && current.values[i]!=null ? 100*current.values[i]/current.total : null;
       row.insertCell().textContent=share==null ? "—" : `${share.toFixed(1)}%`;
     });
+    detail.append(table);
   }
   detail.append(el("h3","Annual emissions · 2000–2022"),el("p",`${unit} · Stacked categories and total`,"subtle"));
   drawChart(detail,series,"Annual methane emissions");
@@ -488,6 +489,10 @@ function listeners() {
     const moves={ArrowLeft:[-55,0],ArrowRight:[55,0],ArrowUp:[0,-55],ArrowDown:[0,55]};
     if (Object.hasOwn(moves,event.key)) {event.preventDefault();move(...moves[event.key]);}
     else if (["+", "=","-"].includes(event.key)) {event.preventDefault();zoom(event.key==="-"?-1:1);}
+    else if (event.key==="Enter" && state.mode==="inspect") {
+      event.preventDefault();
+      clickMap({offsetX:map.width/2,offsetY:map.height/2});
+    }
   });
   let drag=null;
   canvas.addEventListener("pointerdown",event=>{
@@ -611,8 +616,13 @@ if (mitigation) {
   $("emissionsMethod").hidden=true;
   $("mitigationMethod").hidden=false;
 }
-aboutDialog.showModal();
-aboutDialog.focus();
-aboutDialog.scrollTop = 0;
+let aboutSeen=false;
+try { aboutSeen=sessionStorage.getItem("atlasAboutSeen")==="1"; } catch {}
+if (!aboutSeen) {
+  aboutDialog.showModal();
+  aboutDialog.focus();
+  aboutDialog.scrollTop = 0;
+  try { sessionStorage.setItem("atlasAboutSeen","1"); } catch {}
+}
 
 init();
